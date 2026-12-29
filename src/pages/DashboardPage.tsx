@@ -302,55 +302,60 @@ export function DashboardPage() {
         }
       />
 
-      <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 p-4">
-        {/* Ringkasan metrik datar satu baris (tanpa KPI card / kartu membulat besar) */}
-        <div className="flex flex-wrap items-center divide-x divide-outline-variant rounded-[var(--radius-control)] border border-outline-variant bg-surface text-[13px]">
-          <div className="flex items-baseline gap-2 px-4 py-2">
-            <span className="text-[12px] font-medium text-on-surface-variant">Target SPK</span>
+      {/* Strip ringkasan datar menyatu dengan Control Panel (bukan KPI card) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant bg-surface-container-low px-4 py-1.5 text-[12px]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-on-surface-variant">Target SPK</span>
             <span className="tabular-nums font-semibold text-on-surface">
               {formatNumber(totalTarget)} PCS
             </span>
           </div>
-          <div className="flex items-baseline gap-2 px-4 py-2">
-            <span className="text-[12px] font-medium text-on-surface-variant">Aktual</span>
+          <span className="h-3.5 w-px bg-outline-variant" aria-hidden="true" />
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-on-surface-variant">Aktual</span>
             <span className="tabular-nums font-semibold text-primary">
               {formatNumber(totalActual)} PCS
             </span>
           </div>
-          <div className="flex items-baseline gap-2 px-4 py-2">
-            <span className="text-[12px] font-medium text-on-surface-variant">Gap Periode</span>
+          <span className="h-3.5 w-px bg-outline-variant" aria-hidden="true" />
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-on-surface-variant">Gap Periode</span>
             <span
               className={[
                 'tabular-nums font-semibold',
                 totalGap > 0 ? 'text-error' : 'text-status-matched',
               ].join(' ')}
             >
-              {totalGap > 0 ? `${formatNumber(totalGap)}` : formatNumber(totalGap)} PCS
+              {formatNumber(totalGap)} PCS
             </span>
           </div>
-          <div className="flex items-baseline gap-2 px-4 py-2">
-            <span className="text-[12px] font-medium text-on-surface-variant">Piutang Terbuka</span>
+          <span className="h-3.5 w-px bg-outline-variant" aria-hidden="true" />
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-on-surface-variant">Piutang Terbuka</span>
             <span className="tabular-nums font-semibold text-on-surface">
               {formatCurrency(totalOpenAr)}
             </span>
           </div>
-          <div className="flex items-baseline gap-2 px-4 py-2">
-            <span className="text-[12px] font-medium text-on-surface-variant">SJ Exception</span>
+          <span className="h-3.5 w-px bg-outline-variant" aria-hidden="true" />
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-on-surface-variant">SJ Exception</span>
             <span className="tabular-nums font-semibold text-error">
               {suratJalanList.filter((s) => s.verificationStatus === 'Exception').length} dokumen
             </span>
           </div>
-          <div className="ml-auto flex items-center gap-1.5 px-3 py-1.5">
-            <Button
-              size="sm"
-              variant="ghost"
-              icon="factory"
-              onClick={() => navigate('production-report')}
-            >
-              Buka Laporan Produksi
-            </Button>
-          </div>
         </div>
+        <Button
+          size="sm"
+          variant="ghost"
+          icon="factory"
+          onClick={() => navigate('production-report')}
+        >
+          Buka Laporan Produksi
+        </Button>
+      </div>
+
+      <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 p-4">
 
         {viewMode === 'overview' ? (
           <>

@@ -13,7 +13,7 @@ import { NotebookTabs } from '../components/organisms/NotebookTabs';
 import { Sheet } from '../components/organisms/Sheet';
 import { useErpStore } from '../context/ErpStoreContext';
 import { BadgeTone } from '../types/erp';
-import { formatCurrency, formatDate, formatNumber } from '../utils/format';
+import { formatCurrency, formatDate, formatDateTime, formatNumber } from '../utils/format';
 
 export function SuratJalanDetailPage() {
   const {
@@ -255,7 +255,7 @@ export function SuratJalanDetailPage() {
               </LabeledField>
               <LabeledField label="Waktu Diterima">
                 <div className="tabular-nums pt-1 text-[13px] text-on-surface">
-                  {sj.deliveredAt ?? 'Menunggu SJ fisik bertandatangan'}
+                  {sj.deliveredAt ? formatDateTime(sj.deliveredAt) : 'Menunggu SJ fisik bertandatangan'}
                 </div>
               </LabeledField>
             </div>

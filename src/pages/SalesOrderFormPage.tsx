@@ -11,7 +11,13 @@ import { NotebookTabs } from '../components/organisms/NotebookTabs';
 import { Sheet } from '../components/organisms/Sheet';
 import { useErpStore } from '../context/ErpStoreContext';
 import { OrderType, SalesOrder, SoDocStatus } from '../types/erp';
-import { formatCurrency, formatNumber } from '../utils/format';
+import {
+  formatCurrency,
+  formatDate,
+  formatDateInput,
+  formatNumber,
+  parseDateInput,
+} from '../utils/format';
 
 interface DraftLine {
   id: string;
@@ -38,8 +44,12 @@ export function SalesOrderFormPage() {
   // Kosong sengaja untuk menampilkan state error validasi contoh secara langsung
   const [customerPoNumber, setCustomerPoNumber] = useState<string>('');
   const [orderType, setOrderType] = useState<OrderType>('Urgent');
-  const [orderDate, setOrderDate] = useState<string>('2026-12-29');
-  const [needDate, setNeedDate] = useState<string>('2027-01-06');
+  const [orderDateInput, setOrderDateInput] = useState<string>(
+    formatDateInput('2026-12-29'),
+  );
+  const [needDateInput, setNeedDateInput] = useState<string>(
+    formatDateInput('2027-01-06'),
+  );
   const [salesperson, setSalesperson] = useState<string>('Nadia Kusuma');
   const [notes, setNotes] = useState<string>(
     'Pengiriman bertahap ke Gudang Gate 2; sertakan dokumen SJ rangkap tiga.',
@@ -67,6 +77,14 @@ export function SalesOrderFormPage() {
   ]);
 
   const customer = getCustomer(customerId);
+  const parsedOrderDate = parseDateInput(orderDateInput);
+  const parsedNeedDate = parseDateInput(needDateInput);
+  const orderDateError = parsedOrderDate
+    ? undefined
+    : 'Gunakan format tanggal dd/mm/yyyy (contoh: 29/12/2026).';
+  const needDateError = parsedNeedDate
+    ? undefined
+    : 'Gunakan format tanggal dd/mm/yyyy (contoh: 06/01/2027).';
   const poError =
     customerPoNumber.trim().length === 0
       ? 'Nomor PO Pelanggan wajib diisi sebelum konfirmasi Sales Order.'
@@ -131,8 +149,8 @@ export function SalesOrderFormPage() {
   };
 
   const handleSave = (targetStatus: SoDocStatus) => {
-    if (poError && targetStatus !== 'Draft') {
-      showToast('Lengkapi Nomor PO Pelanggan terlebih dahulu.', 'exception');
+    if ((poError || orderDateError || needDateError) && targetStatus !== 'Draft') {
+      showToast('Periksa Nomor PO Pelanggan dan format tanggal dd/mm/yyyy.', 'exception');
       return;
     }
     setSaving(true);
@@ -143,8 +161,8 @@ export function SalesOrderFormPage() {
         number: nextNum,
         customerId,
         customerPoNumber: customerPoNumber.trim() || 'PO-DRAFT-0049',
-        orderDate,
-        needDate,
+        orderDate: parsedOrderDate ?? '2026-12-29',
+        needDate: parsedNeedDate ?? '2027-01-06',
         type: orderType,
         docStatus: targetStatus,
         productionStatus: targetStatus === 'Draft' ? 'Belum Mulai' : 'Produksi',
@@ -291,20 +309,56 @@ export function SalesOrderFormPage() {
             </div>
 
             <div>
-              <LabeledField label="Tanggal Order" required>
-                <Input
-                  type="date"
-                  value={orderDate}
-                  onChange={(e) => setOrderDate(e.target.value)}
-                />
+              <LabeledField
+                label="Tanggal Order"
+                required
+                error={orderDateError}
+                hint={parsedOrderDate ? formatDate(parsedOrderDate) : undefined}
+              >
+                <div className="relative">
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={10}
+                    tabular
+                    placeholder="dd/mm/yyyy"
+                    hasError={Boolean(orderDateError)}
+                    value={orderDateInput}
+                    onChange={(e) => setOrderDateInput(e.target.value)}
+                    className="pr-8"
+                  />
+                  <Icon
+                    name="calendar"
+                    size={16}
+                    className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant"
+                  />
+                </div>
               </LabeledField>
 
-              <LabeledField label="Need Date" required>
-                <Input
-                  type="date"
-                  value={needDate}
-                  onChange={(e) => setNeedDate(e.target.value)}
-                />
+              <LabeledField
+                label="Need Date"
+                required
+                error={needDateError}
+                hint={parsedNeedDate ? formatDate(parsedNeedDate) : undefined}
+              >
+                <div className="relative">
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={10}
+                    tabular
+                    placeholder="dd/mm/yyyy"
+                    hasError={Boolean(needDateError)}
+                    value={needDateInput}
+                    onChange={(e) => setNeedDateInput(e.target.value)}
+                    className="pr-8"
+                  />
+                  <Icon
+                    name="calendar"
+                    size={16}
+                    className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant"
+                  />
+                </div>
               </LabeledField>
 
               <LabeledField label="Termin Pembayaran" locked hint="Mengikuti master customer (default 30 hari).">

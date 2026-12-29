@@ -193,7 +193,7 @@ export function DataTable<T extends { id: string }>({
         </tbody>
         {showFooter && !loading && rows.length > 0 ? (
           <tfoot>
-            <tr className="h-[36px] border-t border-outline-variant bg-surface-container-low text-[13px] font-semibold text-on-surface">
+            <tr className="h-[36px] border-t border-b border-outline-variant bg-surface-container-low text-[13px] font-semibold text-on-surface">
               {selectable ? <td className="px-3" /> : null}
               {columns.map((col) => (
                 <td

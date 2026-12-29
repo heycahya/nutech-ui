@@ -44,7 +44,7 @@ export function ControlPanel({
                     <button
                       type="button"
                       onClick={item.onClick}
-                      className="erp-link truncate text-[13px] font-medium"
+                      className="erp-link-breadcrumb truncate text-[13px] font-medium"
                     >
                       {item.label}
                     </button>

@@ -21,12 +21,12 @@ export function FlatComparisonChart({
 }: FlatComparisonChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  const width = 680;
-  const height = 220;
-  const padLeft = 52;
-  const padRight = 16;
-  const padTop = 14;
-  const padBottom = 34;
+  const width = 700;
+  const height = 192;
+  const padLeft = 46;
+  const padRight = 14;
+  const padTop = 22;
+  const padBottom = 24;
 
   const innerW = width - padLeft - padRight;
   const innerH = height - padTop - padBottom;
@@ -34,12 +34,17 @@ export function FlatComparisonChart({
     1000,
     ...data.flatMap((d) => [d.target, d.actual]),
   );
-  const yMax = Math.ceil(maxVal / 1000) * 1000;
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(yMax * t));
+  // Skala rapat dengan headroom pas untuk label angka di atas batang
+  const step = maxVal <= 2500 ? 500 : 1000;
+  const yMax = Math.ceil((maxVal + step * 0.45) / step) * step;
+  const ticks: number[] = [];
+  for (let v = 0; v <= yMax; v += step) {
+    ticks.push(v);
+  }
 
   const groupW = data.length > 0 ? innerW / data.length : innerW;
-  const barW = Math.min(26, Math.max(12, groupW * 0.26));
-  const gap = 4;
+  const barW = Math.min(44, Math.max(24, groupW * 0.34));
+  const gap = 6;
 
   return (
     <div className="overflow-hidden rounded-[var(--radius-sheet)] border border-outline-variant bg-surface">
@@ -48,28 +53,28 @@ export function FlatComparisonChart({
           <h2 className="text-[14px] font-semibold text-on-surface">{title}</h2>
           <p className="text-[12px] text-on-surface-variant">{subtitle}</p>
         </div>
-        <div className="flex items-center gap-4 text-[12px] text-on-surface-variant">
+        <div className="flex items-center gap-3.5 text-[12px] text-on-surface-variant">
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-outline-variant" />
+            <span className="inline-block h-2.5 w-2.5 rounded-none bg-outline-variant" />
             <span>Target SPK (PCS)</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-primary" />
+            <span className="inline-block h-2.5 w-2.5 rounded-none bg-primary" />
             <span>Aktual (PCS)</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-secondary" />
+            <span className="inline-block h-2.5 w-2.5 rounded-none bg-secondary" />
             <span>Tercapai / Lebih</span>
           </span>
         </div>
       </div>
 
-      <div className="relative px-3 py-3">
+      <div className="relative px-3 py-2">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label="Grafik perbandingan Target dan Aktual produksi"
-          className="h-[220px] w-full"
+          className="h-[192px] w-full"
         >
           {ticks.map((tick) => {
             const y = padTop + innerH - (tick / yMax) * innerH;
@@ -82,11 +87,11 @@ export function FlatComparisonChart({
                   y2={y}
                   stroke="var(--color-outline-variant)"
                   strokeWidth={1}
-                  strokeDasharray={tick === 0 ? undefined : '2 2'}
+                  strokeOpacity={tick === 0 ? 1 : 0.6}
                 />
                 <text
                   x={padLeft - 8}
-                  y={y + 4}
+                  y={y + 3.5}
                   textAnchor="end"
                   fill="var(--color-on-surface-variant)"
                   fontSize="11"
@@ -104,6 +109,8 @@ export function FlatComparisonChart({
             const actualH = (d.actual / yMax) * innerH;
             const targetX = cx - barW - gap / 2;
             const actualX = cx + gap / 2;
+            const targetY = padTop + innerH - targetH;
+            const actualY = padTop + innerH - actualH;
             const isOver = d.actual >= d.target;
             const hovered = hoveredIdx === idx;
 
@@ -117,31 +124,54 @@ export function FlatComparisonChart({
                 {hovered ? (
                   <rect
                     x={padLeft + groupW * idx + 4}
-                    y={padTop}
+                    y={padTop - 4}
                     width={groupW - 8}
-                    height={innerH}
+                    height={innerH + 4}
                     fill="var(--color-surface-container-low)"
                   />
                 ) : null}
                 <rect
                   x={targetX}
-                  y={padTop + innerH - targetH}
+                  y={targetY}
                   width={barW}
                   height={Math.max(1, targetH)}
-                  rx={2}
+                  rx={0}
                   fill="var(--color-outline-variant)"
                 />
+                <text
+                  x={targetX + barW / 2}
+                  y={targetY - 5}
+                  textAnchor="middle"
+                  fill="var(--color-on-surface-variant)"
+                  fontSize="10.5"
+                  fontFamily="var(--font-mono)"
+                >
+                  {formatNumber(d.target)}
+                </text>
+
                 <rect
                   x={actualX}
-                  y={padTop + innerH - actualH}
+                  y={actualY}
                   width={barW}
                   height={Math.max(1, actualH)}
-                  rx={2}
+                  rx={0}
                   fill={isOver ? 'var(--color-secondary)' : 'var(--color-primary)'}
                 />
                 <text
+                  x={actualX + barW / 2}
+                  y={actualY - 5}
+                  textAnchor="middle"
+                  fill={isOver ? 'var(--color-secondary)' : 'var(--color-primary)'}
+                  fontSize="10.5"
+                  fontWeight={600}
+                  fontFamily="var(--font-mono)"
+                >
+                  {formatNumber(d.actual)}
+                </text>
+
+                <text
                   x={cx}
-                  y={height - 12}
+                  y={height - 6}
                   textAnchor="middle"
                   fill="var(--color-on-surface)"
                   fontSize="12"
@@ -155,7 +185,7 @@ export function FlatComparisonChart({
         </svg>
 
         {hoveredIdx !== null && data[hoveredIdx] ? (
-          <div className="pointer-events-none absolute right-5 top-4 rounded-[var(--radius-control)] border border-outline-variant bg-surface px-2.5 py-1.5 text-[12px] shadow-[var(--shadow-overlay)]">
+          <div className="pointer-events-none absolute right-5 top-3 rounded-[var(--radius-control)] border border-outline-variant bg-surface px-2.5 py-1.5 text-[12px] shadow-[var(--shadow-overlay)]">
             <div className="font-semibold text-on-surface">{data[hoveredIdx].label}</div>
             <div className="mt-0.5 grid grid-cols-2 gap-x-4 tabular-nums">
               <span className="text-on-surface-variant">Target</span>

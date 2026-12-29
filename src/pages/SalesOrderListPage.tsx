@@ -277,7 +277,7 @@ export function SalesOrderListPage() {
   ];
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-1 flex-col">
       <ControlPanel
         breadcrumbs={[
           { label: 'Sales', onClick: () => navigate('dashboard') },
@@ -393,35 +393,34 @@ export function SalesOrderListPage() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[1440px] p-4">
-        <div className="overflow-hidden rounded-[var(--radius-sheet)] border border-outline-variant bg-surface">
-          <DataTable
-            columns={columns}
-            rows={filtered}
-            loading={loading}
-            selectable
-            selectedIds={selectedIds}
-            onToggleRow={toggleRow}
-            onToggleAll={toggleAll}
-            sort={sort}
-            onSort={handleSort}
-            onRowClick={handleOpenRow}
-            showFooter
-            emptyTitle="Sales Order tidak ditemukan"
-            emptyDescription="Tidak ada pesanan yang cocok dengan pencarian atau filter aktif."
-            emptyActionLabel="Reset filter"
-            onEmptyAction={handleResetFilters}
-            rowClassName={(so) => {
-              if (so.deliveryStatus === 'Exception' || so.billingStatus === 'Terblokir') {
-                return 'bg-error-container/25 hover:bg-error-container/40';
-              }
-              if (so.billingStatus === 'Overdue') {
-                return 'bg-status-overdue-container/25 hover:bg-status-overdue-container/40';
-              }
-              return '';
-            }}
-          />
-        </div>
+      <main className="flex flex-1 flex-col bg-surface">
+        <DataTable
+          columns={columns}
+          rows={filtered}
+          loading={loading}
+          selectable
+          selectedIds={selectedIds}
+          onToggleRow={toggleRow}
+          onToggleAll={toggleAll}
+          sort={sort}
+          onSort={handleSort}
+          onRowClick={handleOpenRow}
+          showFooter
+          emptyTitle="Sales Order tidak ditemukan"
+          emptyDescription="Tidak ada pesanan yang cocok dengan pencarian atau filter aktif."
+          emptyActionLabel="Reset filter"
+          onEmptyAction={handleResetFilters}
+          rowClassName={(so) => {
+            if (so.deliveryStatus === 'Exception' || so.billingStatus === 'Terblokir') {
+              return 'bg-error-container/25 hover:bg-error-container/40';
+            }
+            if (so.billingStatus === 'Overdue') {
+              return 'bg-status-overdue-container/25 hover:bg-status-overdue-container/40';
+            }
+            return '';
+          }}
+        />
+        <div className="flex-1 bg-surface" aria-hidden="true" />
       </main>
     </div>
   );

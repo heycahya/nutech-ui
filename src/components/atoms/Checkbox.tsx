@@ -10,7 +10,7 @@ export function Checkbox({ label, className = '', ...rest }: CheckboxProps) {
       type="checkbox"
       aria-label={label}
       className={[
-        'h-3.5 w-3.5 rounded-[2px] border border-outline accent-primary cursor-pointer align-middle',
+        'h-3.5 w-3.5 rounded-[var(--radius-control)] border border-outline accent-primary cursor-pointer align-middle',
         className,
       ].join(' ')}
       {...rest}

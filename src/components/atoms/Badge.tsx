@@ -20,7 +20,7 @@ export function Badge({ tone, label, className = '' }: BadgeProps) {
   return (
     <span
       className={[
-        'inline-flex items-center rounded-[var(--radius-badge)] px-2 py-0.5 text-[12px] font-medium leading-[16px] whitespace-nowrap',
+        'inline-flex items-center rounded-[var(--radius-badge)] px-1.5 py-[1px] text-[11px] font-medium leading-[16px] whitespace-nowrap',
         TONE_CLASSES[tone],
         className,
       ].join(' ')}

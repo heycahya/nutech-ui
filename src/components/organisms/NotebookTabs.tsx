@@ -44,7 +44,7 @@ export function NotebookTabs({
             >
               <span>{tab.label}</span>
               {typeof tab.count === 'number' ? (
-                <span className="tabular-nums rounded-[var(--radius-badge)] bg-surface-container px-1.5 py-0 text-[12px] text-on-surface-variant">
+                <span className="tabular-nums rounded-[var(--radius-control)] bg-surface-container px-1.5 py-0 text-[11px] text-on-surface-variant">
                   {tab.count}
                 </span>
               ) : null}

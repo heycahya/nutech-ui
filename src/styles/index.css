@@ -123,13 +123,27 @@
   border-right-color: var(--color-error);
 }
 
-/* Link teks mengikuti warna proses */
+/* Tautan nomor dokumen: tenang memakai teks utama agar badge status dominan */
 .erp-link {
-  color: var(--color-status-process);
+  color: var(--color-on-surface);
   text-decoration: none;
+  text-underline-offset: 2px;
   cursor: pointer;
 }
 
 .erp-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.erp-link-breadcrumb {
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.erp-link-breadcrumb:hover {
+  color: var(--color-on-surface);
   text-decoration: underline;
 }

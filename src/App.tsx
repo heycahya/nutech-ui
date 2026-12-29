@@ -31,7 +31,7 @@ function ErpShell() {
         overdueCount={overdueCount}
       />
 
-      <div className="flex-1">
+      <div className="flex flex-1 flex-col">
         {route === 'dashboard' ? <DashboardPage /> : null}
         {route === 'sales-orders' ? <SalesOrderListPage /> : null}
         {route === 'sales-order-form' ? <SalesOrderFormPage /> : null}
