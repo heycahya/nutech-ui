@@ -1,0 +1,148 @@
+/* Single Source of Truth — diterjemahkan langsung dari DESIGN.md */
+:root {
+  /* Warna Peran Utama */
+  --color-primary: #6d2e46;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #f3dde5;
+  --color-on-primary-container: #471a2c;
+
+  --color-secondary: #0f5f5c;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d7ecea;
+  --color-on-secondary-container: #083d3b;
+
+  /* Permukaan & Netral Hangat */
+  --color-surface: #ffffff;
+  --color-surface-container-low: #f7f5f4;
+  --color-surface-container: #f0edeb;
+  --color-surface-container-high: #e7e2df;
+
+  --color-on-surface: #211d1c;
+  --color-on-surface-variant: #5c5552;
+  --color-outline: #8a807c;
+  --color-outline-variant: #d8d2cf;
+
+  /* Error */
+  --color-error: #b3261e;
+  --color-error-container: #f9dedc;
+  --color-on-error-container: #5f1410;
+
+  /* Status Dokumen */
+  --color-status-draft: #5c5552;
+  --color-status-draft-container: #ece9e7;
+
+  --color-status-process: #175cd3;
+  --color-status-process-container: #e3ecfd;
+
+  --color-status-waiting: #b54708;
+  --color-status-waiting-container: #fef0e0;
+
+  --color-status-matched: #067647;
+  --color-status-matched-container: #dcf2e6;
+
+  --color-status-exception: #b3261e;
+  --color-status-exception-container: #f9dedc;
+
+  --color-status-overdue: #912018;
+  --color-status-overdue-container: #fbe3e0;
+
+  /* State Layer Overlay (M3: hover 8%, focus 10%, pressed 12%) */
+  --state-hover-opacity: 8%;
+  --state-focus-opacity: 10%;
+  --state-pressed-opacity: 12%;
+
+  --state-primary-hover: color-mix(in srgb, var(--color-primary) 92%, var(--color-on-surface) 8%);
+  --state-primary-active: color-mix(in srgb, var(--color-primary) 88%, var(--color-on-surface) 12%);
+  --state-surface-hover: color-mix(in srgb, var(--color-on-surface) 8%, var(--color-surface));
+  --state-surface-focus: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  --state-surface-active: color-mix(in srgb, var(--color-on-surface) 12%, var(--color-surface));
+  --state-primary-tint-hover: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  --state-primary-tint-active: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  --state-secondary-hover: color-mix(in srgb, var(--color-secondary) 8%, var(--color-surface));
+  --state-danger-hover: color-mix(in srgb, var(--color-error) 92%, var(--color-on-surface) 8%);
+  --state-danger-active: color-mix(in srgb, var(--color-error) 88%, var(--color-on-surface) 12%);
+
+  /* Tipografi */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-label: 12px;
+  --leading-label: 16px;
+  --text-table: 13px;
+  --leading-table: 18px;
+  --text-body: 14px;
+  --leading-body: 20px;
+  --text-title: 16px;
+  --leading-title: 22px;
+  --text-document-title: 26px;
+  --leading-document-title: 32px;
+
+  /* Radius */
+  --radius-control: 4px;
+  --radius-sheet: 6px;
+  --radius-badge: 999px;
+
+  /* Spacing & Kepadatan */
+  --space-grid: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --row-height: 34px;
+  --control-height: 32px;
+  --touch-min-height: 40px;
+  --navbar-height: 44px;
+
+  /* Elevasi (hanya dropdown dan modal) */
+  --shadow-overlay: 0 4px 12px color-mix(in srgb, var(--color-on-surface) 12%, transparent);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+
+  --color-surface: var(--color-surface);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+
+  --color-error: var(--color-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error-container: var(--color-on-error-container);
+
+  --color-status-draft: var(--color-status-draft);
+  --color-status-draft-container: var(--color-status-draft-container);
+  --color-status-process: var(--color-status-process);
+  --color-status-process-container: var(--color-status-process-container);
+  --color-status-waiting: var(--color-status-waiting);
+  --color-status-waiting-container: var(--color-status-waiting-container);
+  --color-status-matched: var(--color-status-matched);
+  --color-status-matched-container: var(--color-status-matched-container);
+  --color-status-exception: var(--color-status-exception);
+  --color-status-exception-container: var(--color-status-exception-container);
+  --color-status-overdue: var(--color-status-overdue);
+  --color-status-overdue-container: var(--color-status-overdue-container);
+
+  --radius-control: var(--radius-control);
+  --radius-sheet: var(--radius-sheet);
+  --radius-badge: var(--radius-badge);
+}

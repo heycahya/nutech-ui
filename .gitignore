@@ -1,0 +1,16 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Jangan upload dokumentasi markdown & folder skill
+*.md
+docs/
+skills/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

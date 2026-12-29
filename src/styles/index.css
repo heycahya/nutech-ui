@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Statusbar chevron ala Odoo 18 */
+.chevron-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  padding: 0 18px 0 22px;
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: var(--leading-label);
+  color: var(--color-on-surface-variant);
+  background-color: var(--color-surface-container);
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.chevron-step:first-child {
+  padding-left: 14px;
+  border-left: 1px solid var(--color-outline-variant);
+  border-top-left-radius: var(--radius-control);
+  border-bottom-left-radius: var(--radius-control);
+}
+
+.chevron-step:last-child {
+  padding-right: 14px;
+  border-right: 1px solid var(--color-outline-variant);
+  border-top-right-radius: var(--radius-control);
+  border-bottom-right-radius: var(--radius-control);
+}
+
+.chevron-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: -11px;
+  width: 22px;
+  height: 22px;
+  background-color: inherit;
+  border-top: 1px solid var(--color-outline-variant);
+  border-right: 1px solid var(--color-outline-variant);
+  transform: rotate(45deg);
+  z-index: 2;
+}
+
+.chevron-step--done {
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+}
+
+.chevron-step--active {
+  color: var(--color-on-primary-container);
+  background-color: var(--color-primary-container);
+  border-color: var(--color-primary);
+  font-weight: 600;
+  z-index: 3;
+}
+
+.chevron-step--active:not(:last-child)::after {
+  border-top-color: var(--color-primary);
+  border-right-color: var(--color-primary);
+}
+
+.chevron-step--exception {
+  color: var(--color-on-error-container);
+  background-color: var(--color-error-container);
+  border-color: var(--color-error);
+  font-weight: 600;
+  z-index: 3;
+}
+
+.chevron-step--exception:not(:last-child)::after {
+  border-top-color: var(--color-error);
+  border-right-color: var(--color-error);
+}
+
+/* Link teks mengikuti warna proses */
+.erp-link {
+  color: var(--color-status-process);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.erp-link:hover {
+  text-decoration: underline;
+}
